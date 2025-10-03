@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NSS — National Social Scheme</title>
+  <meta name="description" content="NSS — National Social Scheme. About, Activities, Camping, Awards, Enrollment & Volunteers" />
+  <style>
+    /* Color palette: navy, red, white */
+    :root{
+      --navy: #012a4a; /* deep navy */
+      --red: #d7263d;  /* vivid red */
+      --white: #ffffff;
+      --muted: #f4f7fb;
+      --card: #ffffff;
+      --glass: rgba(255,255,255,0.06);
+    }
+
+    /* Basic reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:var(--navy);background:linear-gradient(180deg,var(--muted),#ffffff);}
+
+    header{background:var(--navy);color:var(--white);padding:18px 24px;position:sticky;top:0;z-index:40;box-shadow:0 6px 18px rgba(1,42,74,0.12)}
+    .container{max-width:1100px;margin:0 auto;padding:18px}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+  .brand__logo{width:48px;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .brand__logo img{width:100%;height:100%;object-fit:cover;display:block}
+    .navlinks{display:flex;gap:12px;align-items:center}
+    .navlinks a{color:var(--white);text-decoration:none;padding:8px 10px;border-radius:6px;font-weight:600}
+    .navlinks a:hover{background:rgba(255,255,255,0.06)}
+
+    main{padding:28px 12px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero__card{background:var(--card);padding:28px;border-radius:14px;box-shadow:0 8px 30px rgba(2,26,52,0.06)}
+    .hero h1{font-size:28px;color:var(--navy);margin-bottom:8px}
+    .hero p{color:#234;line-height:1.5}
+    .cta{display:inline-block;margin-top:14px;padding:10px 14px;background:var(--red);color:var(--white);border-radius:10px;text-decoration:none;font-weight:700}
+
+    /* Grid for sections */
+    section{margin-top:26px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(2,26,52,0.04)}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .card h3{margin-top:10px;font-size:18px}
+    .card p{font-size:14px;color:#334}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:8px;cursor:pointer}
+
+    /* Awards */
+    .awards-list{display:flex;flex-direction:column;gap:10px}
+    .award{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;border-left:4px solid var(--red);background:linear-gradient(90deg,rgba(1,42,74,0.02),rgba(1,42,74,0.01))}
+    .award__meta{font-weight:700}
+
+    /* Enrollment form */
+    form{display:grid;gap:12px}
+    label{font-weight:600;font-size:14px}
+    input,select,textarea{padding:10px;border-radius:8px;border:1px solid #dfe9f2}
+    .actions{display:flex;gap:8px}
+    button{padding:10px 12px;border-radius:8px;border:0;font-weight:700;cursor:pointer}
+    .btn-primary{background:var(--navy);color:var(--white)}
+    .btn-outline{background:transparent;border:1px solid var(--navy);color:var(--navy)}
+
+    /* Volunteers list */
+    .vol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    .vol{background:var(--card);padding:12px;border-radius:10px;display:flex;gap:12px;align-items:center;border:1px solid #eef3f8}
+    .vol img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+
+    footer{margin-top:28px;padding:18px 0;color:#123;text-align:center}
+
+    /* Responsive */
+    @media(max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:520px){
+      .gallery{grid-template-columns:1fr}
+      .navlinks{display:none}
+    }
+
+    /* small helper */
+    .muted{color:#627d98}
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 16px;
+    }
+    .hero {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 60vh;
+    }
+    .hero__card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 48px 32px;
+      text-align: center;
+      width: 100%;
+      max-width: 600px;
+    }
+    .hero__card h1 {
+      margin-bottom: 16px;
+      font-size: 2.2rem;
+      color: #1a237e;
+    }
+    .hero__card p {
+      margin-bottom: 32px;
+      color: #333;
+      font-size: 1.1rem;
+    }
+    .cta {
+      display: inline-block;
+      background: #1976d2;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .cta:hover {
+      background: #0d47a1;
+    }
+    @media (max-width: 600px) {
+      .hero__card {
+        padding: 24px 8px;
+      }
+      .hero__card h1 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+            <div class="brand__logo"><img src="images/nsslogo.jpg" alt="NSS logo"></div>
+          <div>
+            <div style="font-weight:800">National Social Scheme</div>
+            <div style="font-size:12px;color:#E6F0FA">Community • Service • Leadership</div>
+          </div>
+        </div>
+        <div class="navlinks">
+          <a href="#about">About</a>
+          <a href="#activities">Activities</a>
+          <a href="#camping">Camping</a>
+          <a href="#awards">Awards</a>
+          <a href="#enroll">Enroll</a>
+          <a href="#volunteers">Volunteers</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero__card">
+        <h1>Welcome to NSS — National Social Scheme</h1>
+        <p>We empower students and citizens to participate in community service, leadership training and nation-building activities. Browse our activities, join a camping program, view awards and enroll to become an NSS volunteer.</p>
+        <a class="cta" href="#enroll">Join NSS</a>
+      </div>
+
+    
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="card">
+        <h2>About Us</h2>
+        <p class="muted">The National Service Scheme (NSS) is a Central Sector Scheme of the Government of India, Ministry of Youth Affairs & Sports. It provides opportunities to the student youth of 11th & 12th Class of schools at +2 Board level and student youth of Technical Institution, Graduate & Post Graduate at colleges and University level of India to take part in various government led community service activities & programmes.
+
+The aim of the NSS is to develop the personality and character of the student youth through voluntary community service. Education through service is the purpose of the NSS.
+
+The motto of the National Service Scheme is "Not Me But You". This expresses the essence of democratic living and upholds the need for selfless service.</p>
+        <p style="margin-top:8px">We aim to build a culture of service among young people and equip them with skills for responsible citizenship and leadership.</p>
+      </div>
+    </section>
+
+    <!-- Activities -->
+    <section id="activities">
+      <h2 style="margin-bottom:10px">NSS Activities</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="images/bd.jpg" alt="Community"/>
+          <h3>Blood Donation</h3>
+          <p class="muted">Educational drives, health awareness, and community support programs.</p>
+        </article>
+
+        <article class="card">
+          <img src="images/tp.jpg" alt="Environment"/>
+          <h3>Tree Plantation</h3>
+          <p class="muted">Tree planting, river & beach cleanups, and sustainability campaigns.</p>
+        </article>
+
+        <article class="card">
+          <img src="images/bc1.jpg" alt="Health"/>
+          <h3>Beach Clean Up</h3>
+          <p class="muted">Community-driven beach clean-up initiatives to promote environmental awareness.</p>
+        </article>
+      </div>
+
+    </section>
+
+    <!-- Camping -->
+    <section id="camping">
+      <h2>Camping Programs</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Leadership Camp</h3>
+          <p class="muted">The NSS Special Camping Programme is organized for 7 days in adopted villages or urban slums to address specific community needs. These camps provide an opportunity for volunteers to stay in the community and understand their problems firsthand.
+
+During these camps, volunteers undertake various activities such as:
+
+Construction and repair of village roads
+Cleaning of village ponds and wells
+Afforestation and tree plantation
+Health awareness campaigns
+Organizing cultural programs
+These camps help in developing leadership qualities and a sense of responsibility among volunteers while serving the community.</p>
+        </div>
+    </section>
+
+    <!-- Camping -->
+    <section id="camping">
+      <h2>Camping Programs</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Leadership Camp</h3>
+          <p class="muted">3-day intensive camp focusing on leadership, team-building and community projects.</p>
+        </div>
+        <div class="card">
+          <h3>Rural Immersion Camp</h3>
+          <p class="muted">5-day stay in rural areas to work on sustainable development projects.</p>
+        </div>
+        <div class="card">
+          <h3>Disaster Response Training</h3>
+          <p class="muted">Preparedness drills and first-response training for emergencies.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Awards -->
+    <section id="awards">
+      <h2>Awards & Achievements</h2>
+      <div class="awards-list">
+        <div class="award">
+          <div>
+            <div class="award__meta">National Service Medal — 2024</div>
+            <div class="muted">Recognized for outstanding community engagement.</div>
+          </div>
+        </div>
+        <div class="award">
+          <div>
+            <div class="award__meta">Excellence in Environment — 2023</div>
+            <div class="muted">Awarded for large-scale environmental campaigns.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enrollment Form -->
+    <section id="enroll">
+      <h2>Enrollment Form</h2>
+      <div class="card">
+        <form id="enrollForm">
+          <div>
+            <label for="fullname">Full name</label>
+            <input id="fullname" name="fullname" required placeholder="Your full name" />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="name@example.com" />
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" required placeholder="10-digit number" />
+          </div>
+          <div>
+            <label for="college">College / Organization</label>
+            <input id="college" name="college" placeholder="Your college or organisation" />
+          </div>
+          <div>
+            <label for="interest">Area of interest</label>
+            <select id="interest" name="interest">
+              <option>Community Outreach</option>
+              <option>Environment</option>
+              <option>Health</option>
+              <option>Disaster Relief</option>
+            </select>
+          </div>
+          <div>
+            <label for="notes">Any previous experience (optional)</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="e.g. Participated in beach cleanups"></textarea>
+          </div>
+
+          <div class="actions">
+            <button class="btn-primary" type="submit">Submit Enrollment</button>
+            <button class="btn-outline" type="button" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div style="margin-top:14px">
+          <h4>Registered Volunteers (local)</h4>
+          <div id="volunteersList" class="vol-grid">
+            <!-- dynamic -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Volunteers -->
+    <section id="volunteers">
+      <h2>Our Volunteers</h2>
+      <div class="card">
+        <p class="muted">Meet a few of our active volunteers. You can add yourself via the enrollment form above — entries are stored locally for demo purposes.</p>
+        <div class="vol-grid" id="sampleVolunteers">
+          <div class="vol"><img src="images/rahul.jpg" alt="Rahul S."><div><strong>Rahul S.</strong><div class="muted">Team Lead — Environment</div></div></div>
+          <div class="vol"><img src="images/shraddha.jpg" alt="Shraddha C."><div><strong>Shraddha C.</strong><div class="muted">Coordinator — Health</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="muted">© <span id="year"></span> @2025 National Social Scheme. All rights reserved. Built by Shraddha Chavan</div>
+    </footer>
+  </main>
+
+  <!-- Simple modal for gallery -->
+  <div id="modal" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:80">
+    <div style="max-width:900px;width:92%;background:var(--card);padding:16px;border-radius:12px;position:relative">
+      <button id="modalClose" style="position:absolute;right:14px;top:10px;background:transparent;border:0;font-size:18px;cursor:pointer">✕</button>
+      <img id="modalImg" src="" alt="enlarged" style="width:100%;height:420px;object-fit:cover;border-radius:8px">
+      <div id="modalTitle" style="margin-top:8px;font-weight:700"></div>
+    </div>
+  </div>
+
+ <script>
+  // ================= Enrollment Form + MySQL =================
+  const enrollForm = document.getElementById('enrollForm');
+  const resetBtn = document.getElementById('resetBtn');
+  const volunteersList = document.getElementById('volunteersList');
+
+  // Submit enrollment form → save to backend MySQL
+  enrollForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = {
+      fullname: enrollForm.fullname.value,
+      email: enrollForm.email.value,
+      phone: enrollForm.phone.value,
+      college: enrollForm.college.value,
+      interest: enrollForm.interest.value,
+      notes: enrollForm.notes.value
+    };
+
+    try {
+      const res = await fetch("http://localhost:9090/api/enroll", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      alert(result.message);
+
+      enrollForm.reset();
+      loadVolunteers(); // refresh list from DB
+    } catch (err) {
+      console.error("❌ Error submitting form:", err);
+      alert("Failed to enroll, check server backend");
+    }
+  });
+
+  // Reset form
+  resetBtn.addEventListener("click", () => {
+    enrollForm.reset();
+  });
+
+  // Load volunteers from backend (MySQL)
+  async function loadVolunteers() {
+    volunteersList.innerHTML = "";
+    try {
+      const res = await fetch("http://localhost:9090/api/volunteers");
+      const volunteers = await res.json();
+
+      volunteers.forEach(v => {
+        const card = document.createElement("div");
+        card.className = "vol-card";
+        card.innerHTML = `<strong>${v.fullname}</strong><br>
+                          ${v.email}<br>
+                          ${v.phone}<br>
+                          <em>${v.college}</em><br>
+                          Interest: ${v.interest}`;
+        volunteersList.appendChild(card);
+      });
+    } catch (err) {
+      console.error("❌ Error loading volunteers:", err);
+    }
+  }
+
+  // Initial load
+  loadVolunteers();
+
+  // ================= Gallery Modal =================
+  const galleryImgs = document.querySelectorAll('.gallery-grid img');
+  const modal = document.getElementById('modal');
+  const modalImg = document.getElementById('modal-img');
+  const modalClose = document.querySelector('.modal-close');
+
+  galleryImgs.forEach(img => {
+    img.addEventListener('click', () => {
+      modal.style.display = 'flex';
+      modalImg.src = img.src;
+    });
+  });
+
+  modalClose.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.style.display = 'none';
+  });
+
+  // ================= Smooth Scrolling =================
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+
+</body>
+</html>
